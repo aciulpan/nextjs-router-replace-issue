@@ -1,6 +1,20 @@
-import "@/styles/globals.css";
-import type { AppProps } from "next/app";
+import Layout from '@/components/layout'
+import App, { type AppProps } from 'next/app'
 
-export default function App({ Component, pageProps }: AppProps) {
-  return <Component {...pageProps} />;
+function MyApp({ Component, pageProps }: AppProps) {
+  return (
+    <Layout>
+      <Component {...pageProps} />
+    </Layout>
+  )
 }
+
+const getInitialProps: typeof App.getInitialProps = async (context) => {
+  const appProps = await App.getInitialProps(context)
+
+  return { ...appProps }
+}
+
+MyApp.getInitialProps = getInitialProps
+
+export default MyApp
